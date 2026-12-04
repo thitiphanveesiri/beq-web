@@ -1239,7 +1239,7 @@ fFn=isNew?'<div><label class="lb" for="f_fn">ชื่อ</label><input class="i
 fRn=(h0||h1)?(fu&&!isNew&&hasD0?ro('ปลูกครั้งที่ (จาก Day0)',u.rn):'<div><label class="lb" for="f_rn">ปลูกครั้งที่ (แก้ได้ เช่น มาซ้ำใส่ 2)</label><input class="in" id="f_rn" data-k="rn" inputmode="numeric" maxlength="2" value="'+esc(u.rn!==''?u.rn:rnAuto())+'" autocomplete="off"></div>'):'',
 fMn=isNew?'<div><label class="lb" for="f_mn">ชื่อกลาง (ถ้ามี เช่น ชาวต่างชาติ)</label><input class="in" id="f_mn" data-k="mn" value="'+esc(u.mn)+'" autocomplete="off"></div>':ro('ชื่อกลาง',found?pt.mn:''),
 fLn=isNew?'<div><label class="lb" for="f_ln">นามสกุล</label><input class="in" id="f_ln" data-k="ln" value="'+esc(u.ln)+'" autocomplete="off"></div>':ro('นามสกุล',found?pt.ln:''),
-fAge=isNew?'<div><label class="lb" for="f_dob">วันเดือนปีเกิด</label><input class="in" type="date" id="f_dob" data-k="dob" max="'+today()+'" value="'+esc(dobIso(u.dob))+'" onkeydown="return false" onpaste="return false" autocomplete="off" style="cursor:pointer"><div class="tg" id="dob_age">'+(dobIso(u.dob)?'= '+ageAt(dobIso(u.dob),today())+' ปี':'เลือกวันเกิดจากปฏิทิน')+'</div></div>':ro('วันเดือนปีเกิด',found?(pt.dob?dmy(pt.dob):(pt.age?'ไม่มีวันเกิด · อายุเดิมจาก Upload '+pt.age+' ปี':'ไม่มีข้อมูลจากการ Upload')):'')+(found&&pt.dob?ageLine(pt.dob,u.plant,u.svc):(isNew&&dobIso(u.dob)?ageLine(dobIso(u.dob),u.plant,u.svc):'')),
+fAge=isNew?'<div><label class="lb" for="f_dob">วันเดือนปีเกิด</label><div style="position:relative;width:100%"><input class="in" type="text" id="f_dob_display" value="'+esc(u.dob)+'" placeholder="แตะเพื่อเลือกวันเกิด" readonly aria-label="วันเดือนปีเกิด เลือกจากปฏิทิน" style="width:100%;cursor:pointer;padding-right:42px"><span aria-hidden="true" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:#8ed9bd">▦</span><input class="in" type="date" id="f_dob" data-k="dob" max="'+today()+'" value="'+esc(dobIso(u.dob))+'" inputmode="none" autocomplete="off" aria-label="เลือกวันเดือนปีเกิดจากปฏิทิน" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;padding:0" onkeydown="return false" onpaste="return false" onbeforeinput="return false"></div><div class="tg" id="dob_age">'+(dobIso(u.dob)?'= '+ageAt(dobIso(u.dob),today())+' ปี':'แตะช่องเพื่อเปิดปฏิทิน')+'</div></div>':ro('วันเดือนปีเกิด',found?(pt.dob?dmy(pt.dob):(pt.age?'ไม่มีวันเกิด · อายุเดิมจาก Upload '+pt.age+' ปี':'ไม่มีข้อมูลจากการ Upload')):'')+(found&&pt.dob?ageLine(pt.dob,u.plant,u.svc):(isNew&&dobIso(u.dob)?ageLine(dobIso(u.dob),u.plant,u.svc):'')),
 
 fGd=isNew?sel('gd','เพศ',GENDER,'— เลือกเพศ —'):ro('เพศ',found?pt.gender:''),
 fSales=hideSales?'':(isNew&&!sales?'<div><label class="lb" for="f_sl">เซลล์เจ้าของเคส</label><select id="f_sl" class="in" style="width:100%" data-k="sl"><option value="">— เลือกชื่อ —</option>'+sls.map(function(x){return '<option value="'+esc(x.k)+'"'+(x.k===u.sl?' selected':'')+'>'+esc(x.n)+'</option>'}).join('')+'</select></div>':ro(fu?'เซลล์เจ้าของเคส (จาก Day0)':'เซลล์เจ้าของเคส',found?pt.sales:(isNew?S.u.name:''))),
@@ -1961,7 +1961,7 @@ if(f!==undefined){pick(t,f);return}
 if(k){
 /* ช่องพิมพ์ (HN / ชื่อ / นามสกุล / อายุ): บันทึกค่าตอนพิมพ์แล้ว ไม่วาดหน้าใหม่ เพื่อไม่ให้ปุ่มที่กำลังจะกดหาย */
 if(k==='hn'){if(S.up.hn.length===12&&!S.up.lk)doLookup();else if(S.up.hn.length&&S.up.hn.length!==12)toast('เลข OPD ต้องเป็นตัวเลข 12 หลักหลัง HN');return}
-if(k==='dob'){var dp=String(t.value||'').split('-');if(dp.length===3&&t.value){S.up.dob=dp[2]+'/'+dp[1]+'/'+(Number(dp[0])+543);var dz=dobIso(S.up.dob),da=$('dob_age');if(da)da.textContent=dz?'= '+ageAt(dz,today())+' ปี':'เลือกวันเกิดจากปฏิทิน'}else S.up.dob='';return}
+if(k==='dob'){var dp=String(t.value||'').split('-');if(dp.length===3&&t.value){S.up.dob=dp[2]+'/'+dp[1]+'/'+(Number(dp[0])+543);var dz=dobIso(S.up.dob),da=$('dob_age'),dd=$('f_dob_display');if(dd)dd.value=S.up.dob;if(da)da.textContent=dz?'= '+ageAt(dz,today())+' ปี':'แตะช่องเพื่อเปิดปฏิทิน'}else{S.up.dob='';var dd0=$('f_dob_display');if(dd0)dd0.value=''}return}
 if(k==='stage'){S.up.stage=t.value;return}
 if(k==='svcd'||k==='plantd')return;
 if(k==='fn'||k==='ln'||k==='mn'||k==='age'||k==='dob'||k==='an'||k==='rn'||k==='fuOther'){S.up[k]=t.value;return}
@@ -1977,7 +1977,7 @@ else if(k==='hn'){var dg=t.value.replace(/\D/g,'').slice(0,12);if(t.value!==dg)t
 if(was){S.up.pt=null;S.up.lk=0;if(S.view==='fu')resetCarry();render()}
 if(dg.length===12){S.sg=[];SGI=-1;sgShow();doLookup()}
 else{clearTimeout(SGT);if(!dg){S.sg=[];SGI=-1;sgShow()}else SGT=setTimeout(function(){rpc('suggestHn',[dg]).then(function(r){if(S.up.hn===dg){S.sg=r||[];SGI=-1;sgShow()}}).catch(function(){})},300)}}
-else if(k==='dob'){if(t.type==='date')return;var dg=t.value.replace(/\D/g,'').slice(0,8),o=dg;if(dg.length>4)o=dg.slice(0,2)+'/'+dg.slice(2,4)+'/'+dg.slice(4);else if(dg.length>2)o=dg.slice(0,2)+'/'+dg.slice(2);t.value=o;S.up.dob=o;var z=dobIso(o),ae=$('dob_age');if(ae)ae.textContent=z?'= '+ageAt(z,today())+' ปี':'เลือกวันเกิดจากปฏิทิน';return}
+else if(k==='dob'){return}
 else if(k==='fn'||k==='ln'||k==='mn'||k==='stage'||k==='an'||k==='rn')S.up[k]=t.value
 else if(t.dataset.imt)S.fm.imp.text=t.value});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
